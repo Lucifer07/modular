@@ -1,0 +1,18 @@
+app:
+  name: ${APP_NAME}
+  env: ${APP_ENV}
+
+http:
+  host: ${HTTP_HOST}
+
+grpc:
+  enabled: false
+  host: ${GRPC_HOST}
+
+database:
+  dsn: ${DB_DSN}
+  max_open_conns: 25
+  max_idle_conns: 10
+
+redis:
+  addr: ${REDIS_ADDR}

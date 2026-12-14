@@ -1,0 +1,28 @@
+version: "2"
+
+linters:
+  enable:
+    - depguard
+    - govet
+    - errcheck
+    - staticcheck
+    - unused
+
+  settings:
+    depguard:
+      rules:
+        # Platform must remain pure technical infrastructure: never import domain modules.
+        platform-isolation:
+          files:
+            - "**/internal/platform/**/*.go"
+          deny:
+            - pkg: "github.com/Lucifer07/modular/internal/modules"
+              desc: "platform must not depend on domain modules"
+
+        # Downstream event-driven modules should react via pkg/events + platform/eventbus instead of tight coupling.
+        notification-event-driven:
+          files:
+            - "**/internal/modules/notification/**/*.go"
+          deny:
+            - pkg: "github.com/Lucifer07/modular/internal/modules/user"
+              desc: "notification must react to user events via pkg/events + platform/eventbus"
